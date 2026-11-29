@@ -2,129 +2,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Detection System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language Detection System</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #141e30, #243b55);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+}
 
-        .container {
-            background: white;
-            width: 100%;
-            max-width: 650px;
-            padding: 35px;
-            border-radius: 18px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
-        }
+.container {
+    background: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
 
-        h1 {
-            text-align: center;
-            color: #243b55;
-        }
+h1 {
+    text-align: center;
+    color: #243b55;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
 
-        textarea {
-            width: 100%;
-            height: 150px;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-            resize: vertical;
-        }
+h3 { color: #243b55; }
 
-        button {
-            width: 100%;
-            margin-top: 18px;
-            padding: 14px;
-            border: none;
-            border-radius: 9px;
-            background: #2463eb;
-            color: white;
-            font-size: 17px;
-            cursor: pointer;
-        }
+textarea, input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 15px;
+}
 
-        button:hover {
-            background: #1748b5;
-        }
+textarea {
+    height: 130px;
+    resize: vertical;
+}
 
-        .result {
-            margin-top: 22px;
-            padding: 15px;
-            background: #edf5ff;
-            border-radius: 10px;
-            text-align: center;
-        }
+button {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 9px;
+    background: #2463eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-        .result h3 {
-            color: #1748b5;
-        }
+button:hover { background: #1748b5; }
 
-        .footer {
-            text-align: center;
-            color: #888;
-            font-size: 13px;
-            margin-top: 25px;
-        }
-    </style>
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: #edf5ff;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 25px;
+}
+</style>
 </head>
 
 <body>
-    <div class="container">
+<div class="container">
 
-        <h1>🌐 Language Detection System</h1>
+<h1>🌐 Language Detection System</h1>
+<p class="subtitle">
+Detect languages from text and images
+</p>
 
-        <p class="subtitle">
-            Enter your text and discover its language.
-        </p>
+<h3>📝 Text Language Detection</h3>
 
-        <form method="POST" action="/detect">
-            <textarea name="text"
-                placeholder="Type your sentence here..."
-                required></textarea>
+<textarea id="textInput"
+placeholder="Enter your sentence here..."></textarea>
 
-            <button type="submit">
-                Detect Language
-            </button>
-        </form>
+<button onclick="detectText()">Detect Language</button>
 
-        {% if language %}
-        <div class="result">
-            <h3>Detection Result</h3>
-            <p>Detected Language: <strong>{{ language }}</strong></p>
-        </div>
-        {% endif %}
+<h3>🖼️ Image Language Detection</h3>
 
-        {% if error %}
-        <div class="result">
-            <p>{{ error }}</p>
-        </div>
-        {% endif %}
+<input type="file" id="imageInput"
+accept=".jpg,.jpeg,.png,.webp,image/*">
 
-        <div class="footer">
-            Language Detection System | LDS Project
-        </div>
+<button onclick="detectImage()">Detect Image Language</button>
 
-    </div>
+<div class="result" id="result">
+<h3>Detection Result</h3>
+<p id="language"></p>
+<p id="confidence"></p>
+<p id="extra"></p>
+</div>
+
+<div class="footer">
+Language Detection System | LDS Project
+</div>
+
+</div>
+
+<script>
+function showResult(data) {
+    document.getElementById("result").style.display = "block";
+    document.getElementById("language").textContent =
+        "Detected Language: " + data.language;
+
+    document.getElementById("confidence").textContent =
+        "Confidence: " + data.confidence_percent + "%";
+
+    let extra = "";
+
+    if (data.romanized_note) {
+        extra = "Note: Romanized Kannada estimate.";
+    }
+
+    if (data.extracted_text) {
+        extra += " Extracted text: " + data.extracted_text;
+    }
+
+    document.getElementById("extra").textContent = extra;
+}
+
+function showError(message) {
+    document.getElementById("result").style.display = "block";
+    document.getElementById("language").textContent = message;
+    document.getElementById("confidence").textContent = "";
+    document.getElementById("extra").textContent = "";
+}
+
+async function detectText() {
+    const text = document.getElementById("textInput").value.trim();
+
+    if (!text) {
+        showError("Please enter some text.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/detect-text", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({text: text})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.error || "Detection failed.");
+
+        showResult(data);
+    } catch (error) {
+        showError(error.message);
+    }
+}
+
+async function detectImage() {
+    const file = document.getElementById("imageInput").files[0];
+
+    if (!file) {
+        showError("Please choose an image first.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    try {
+        const response = await fetch("/detect-image", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.error || "Image detection failed.");
+
+        showResult(data);
+    } catch (error) {
+        showError(error.message);
+    }
+}
+</script>
+
 </body>
 </html>
