@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.py[cod]
+.env
+uploads/*
+!uploads/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+Language-Detection-System/__pycache__ Language-Detection-System/screenshots Language-Detection-System/static Language-Detection-System/templates Language-Detection-System/uploads Language-Detection-System/venu Language-Detection-System/venv Language-Detection-System/.gitignore Language-Detection-System/app.py Language-Detection-System/lds project.py Language-Detection-System/README.md Language-Detection-System/requirements.txt

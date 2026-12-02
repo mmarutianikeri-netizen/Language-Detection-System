@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="Detect the language of text or extract text from an image with OCR.">
+  <title>Language Detection System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Language Detection System home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 8.5h18M10 5v3.5c0 6.5 4.5 10.5 11 12.5M22 8.5c-.7 5.8-4.3 10-10 12.5M8 25h16M16 22v3"/></svg></span>
+      <span>Language <strong>Detection</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a>
+    </nav>
+    <a class="header-cta" href="#detect">Try it <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero page-width" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> LANGUAGE INTELLIGENCE, MADE SIMPLE</p>
+        <h1>Language<br><span>Detection System</span></h1>
+        <p class="hero-subtitle">Detect the language of your text instantly using AI and Natural Language Processing.</p>
+        <a class="hero-link" href="#detect">Start detecting <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Language detection visual">
+        <div class="art-grid" aria-hidden="true"></div>
+        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="language-tile tile-hi" aria-hidden="true">हि</div>
+        <div class="language-tile tile-kn" aria-hidden="true">ಕ</div>
+        <div class="language-tile tile-ar" aria-hidden="true">ع</div>
+        <div class="language-tile tile-en" aria-hidden="true">Aa</div>
+        <div class="art-center"><span class="art-spark" aria-hidden="true">✳</span><span>Words<br>connect us</span></div>
+        <span class="art-caption">MULTILINGUAL · INSTANT · PRIVATE</span>
+      </div>
+    </section>
+
+    <section class="detector-section" id="detect">
+      <div class="page-width">
+        <div class="section-heading detector-heading">
+          <div><p class="eyebrow">THE DETECTOR</p><h2>What language is it?</h2></div>
+          <p>Paste a passage or scan text from an image.<br>Your content stays in this session.</p>
+        </div>
+        <div class="detector-shell">
+          <div class="mode-bar" role="tablist" aria-label="Detection mode">
+            <button class="mode-tab is-active" id="text-tab" role="tab" aria-selected="true" aria-controls="text-panel" data-mode="text"><span class="tab-icon" aria-hidden="true">Aa</span> Text detection</button>
+            <button class="mode-tab" id="image-tab" role="tab" aria-selected="false" aria-controls="image-panel" data-mode="image"><span class="tab-icon tab-image" aria-hidden="true">▧</span> Image detection</button>
+          </div>
+          <div class="panel-wrap">
+            <section class="mode-panel" id="text-panel" role="tabpanel" aria-labelledby="text-tab">
+              <form id="text-form">
+                <label class="input-label" for="text-input">Your text <span>Up to 10,000 characters</span></label>
+                <textarea id="text-input" name="text" maxlength="10000" placeholder="Type or paste your text here..." required></textarea>
+                <div class="textarea-meta"><span>Try Kannada, Hindi, Arabic and more</span><span id="character-count">0 / 10,000</span></div>
+                <div class="action-row">
+                  <button class="button button-primary" type="submit"><span class="button-symbol" aria-hidden="true">✳</span> Detect language</button>
+                  <button class="button button-quiet" type="button" data-clear="text">Clear</button>
+                  <span class="loading-state" id="text-loading" hidden><span class="spinner"></span> Analyzing text...</span>
+                </div>
+              </form>
+              <div class="result-area" id="text-result" aria-live="polite"></div>
+            </section>
+
+            <section class="mode-panel" id="image-panel" role="tabpanel" aria-labelledby="image-tab" hidden>
+              <form id="image-form">
+                <label class="input-label" for="image-input">Image with text <span>JPG, JPEG, PNG or WEBP · Max 5 MB</span></label>
+                <input class="visually-hidden" id="image-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose an image or drop it here">
+                  <div class="drop-content" id="drop-content">
+                    <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></span>
+                    <strong>Drop your image here</strong><span>or <button class="browse-button" type="button" id="browse-button">browse files</button></span>
+                    <small>Clear, well-lit images work best</small>
+                  </div>
+                  <div class="preview-wrap" id="preview-wrap" hidden><img id="image-preview" alt="Selected image preview"><div class="preview-details"><strong id="file-name"></strong><span id="file-size"></span></div><button class="remove-image" type="button" aria-label="Remove selected image">×</button></div>
+                </div>
+                <div class="action-row">
+                  <button class="button button-primary" type="submit" id="image-submit" disabled><span class="button-symbol" aria-hidden="true">✳</span> Extract &amp; detect</button>
+                  <button class="button button-quiet" type="button" data-clear="image">Clear</button>
+                  <span class="loading-state" id="image-loading" hidden><span class="spinner"></span> Reading image...</span>
+                </div>
+              </form>
+              <div class="result-area" id="image-result" aria-live="polite"></div>
+            </section>
+          </div>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">◈</span> Images are processed in memory and are not stored.</p>
+      </div>
+    </section>
+
+    <section class="about-section page-width" id="about">
+      <div class="about-label"><p class="eyebrow">ABOUT THE PROJECT</p><span class="about-index">01 / 03</span></div>
+      <div class="about-copy"><h2>Every word<br>has a home.</h2><p>The Language Detection System is an NLP-based web application that automatically identifies the language of a given text. It can also extract text from images using Optical Character Recognition (OCR) and then determine the language of the extracted text.</p><div class="about-stats"><div><strong>55+</strong><span>language profiles</span></div><div><strong>2</strong><span>ways to detect</span></div><div><strong>0</strong><span>files retained</span></div></div></div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="page-width">
+        <div class="section-heading features-heading"><div><p class="eyebrow">BUILT FOR REAL-WORLD TEXT</p><h2>Small tool. Broad reach.</h2></div><p>Everything you need to move<br>from input to understanding.</p></div>
+        <div class="feature-grid">
+          <article class="feature-item"><span class="feature-number">01</span><span class="feature-icon">Aa</span><h3>Text language detection</h3><p>Identify the language of pasted text in a moment.</p></article>
+          <article class="feature-item"><span class="feature-number">02</span><span class="feature-icon feature-icon-coral">▧</span><h3>Image text extraction</h3><p>Turn a photograph or screenshot into readable text.</p></article>
+          <article class="feature-item"><span class="feature-number">03</span><span class="feature-icon feature-icon-blue">⌗</span><h3>OCR support</h3><p>Powered by Tesseract, with local language packs.</p></article>
+          <article class="feature-item"><span class="feature-number">04</span><span class="feature-icon feature-icon-yellow">◎</span><h3>Multiple languages</h3><p>Detect scripts and languages from around the world.</p></article>
+          <article class="feature-item"><span class="feature-number">05</span><span class="feature-icon feature-icon-blue">％</span><h3>Confidence estimate</h3><p>See the model's confidence, not just its best guess.</p></article>
+          <article class="feature-item"><span class="feature-number">06</span><span class="feature-icon">↯</span><h3>Fast results</h3><p>Lightweight local processing, without a paid API.</p></article>
+          <article class="feature-item"><span class="feature-number">07</span><span class="feature-icon feature-icon-yellow">⌘</span><h3>Responsive design</h3><p>A considered experience on desktop and mobile.</p></article>
+          <article class="feature-item"><span class="feature-number">08</span><span class="feature-icon feature-icon-coral">♡</span><h3>Easy to use</h3><p>Drop in text or an image, then get straight to it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section page-width">
+      <div class="workflow-intro"><p class="eyebrow">UNDER THE HOOD</p><h2>From input<br>to insight.</h2><p>A clear path from the words you share to the language you speak.</p></div>
+      <ol class="workflow-list">
+        <li><span class="workflow-step">01</span><span class="workflow-icon">↙</span><div><strong>User input</strong><small>Start with text or an image</small></div></li>
+        <li><span class="workflow-step">02</span><span class="workflow-icon">Aa</span><div><strong>Text / image</strong><small>Choose your source</small></div></li>
+        <li><span class="workflow-step">03</span><span class="workflow-icon">▧</span><div><strong>OCR if image</strong><small>Tesseract extracts the text</small></div></li>
+        <li><span class="workflow-step">04</span><span class="workflow-icon">⌁</span><div><strong>Text processing</strong><small>Prepare the content</small></div></li>
+        <li><span class="workflow-step">05</span><span class="workflow-icon">◎</span><div><strong>Language detection</strong><small>Compare language profiles</small></div></li>
+        <li><span class="workflow-step">06</span><span class="workflow-icon workflow-check">✓</span><div><strong>Your result</strong><small>Language, code and confidence</small></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 8.5h18M10 5v3.5c0 6.5 4.5 10.5 11 12.5M22 8.5c-.7 5.8-4.3 10-10 12.5M8 25h16M16 22v3"/></svg></span><span>Language <strong>Detection</strong></span></a><span>Built for learning. Powered by open-source tools.</span><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
